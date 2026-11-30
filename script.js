@@ -1,7 +1,7 @@
 /* ============================================================
  *  历代最佳显卡 - 主脚本
  *  - 数据驱动渲染时间线
- *  - 中英文切换
+ *  - 语言切换由 lang.js 提供（默认英文），本页监听 langchange 重渲染
  *  - 每张显卡图片位置预留 3D 容器（可替换为 Three.js 模型）
  * ============================================================ */
 
@@ -70,13 +70,18 @@ const GPU_DATA = [
         award: { zh: "现役性能旗舰", en: "Flagship Performer" },
         icon: "🏆", color: "#e8b868", img: "images/rtx5090.png",
     },
+    {
+        year: 2027, name: "RTX 5090 Ti",
+        arch: { zh: "Blackwell 架构", en: "Blackwell Architecture" },
+        desc: { zh: "Blackwell 家族的极限旗舰，32GB 显存与满血核心，为 4K/8K 与 AI 而生。", en: "The ultimate Blackwell flagship, 32GB VRAM and a fully enabled core, built for 4K/8K and AI workloads." },
+        award: { zh: "极限性能旗舰", en: "Ultimate Flagship" },
+        icon: "🔥", color: "#0ea5a8", img: "images/rtx5090ti.jpg",
+    },
 ];
-
-// ===== 当前语言 =====
-let currentLang = localStorage.getItem("gpu-lang") || "zh";
 
 // ===== 渲染时间线 =====
 function renderTimeline() {
+    const lang = window.currentLang || "en";
     const timeline = document.getElementById("timeline");
     timeline.innerHTML = GPU_DATA.map((gpu, idx) => `
         <div class="gpu-row" style="--year-color:${gpu.color}; animation-delay:${idx * 0.06}s">
@@ -84,7 +89,7 @@ function renderTimeline() {
                 <span class="year-dot"></span>
                 <div class="year-text">
                     <span class="year-num">${gpu.year}</span>
-                    <span class="year-arch" data-zh="${gpu.arch.zh}" data-en="${gpu.arch.en}">${gpu.arch[currentLang]}</span>
+                    <span class="year-arch" data-zh="${gpu.arch.zh}" data-en="${gpu.arch.en}">${gpu.arch[lang]}</span>
                 </div>
             </div>
             <div class="gpu-visual" data-gpu="${gpu.name}">
@@ -96,31 +101,14 @@ function renderTimeline() {
             </div>
             <div class="gpu-text">
                 <div class="gpu-name">${gpu.name}</div>
-                <div class="gpu-desc" data-zh="${gpu.desc.zh}" data-en="${gpu.desc.en}">${gpu.desc[currentLang]}</div>
+                <div class="gpu-desc" data-zh="${gpu.desc.zh}" data-en="${gpu.desc.en}">${gpu.desc[lang]}</div>
             </div>
             <div class="gpu-award">
                 <span class="award-icon">${gpu.icon}</span>
-                <span data-zh="${gpu.award.zh}" data-en="${gpu.award.en}">${gpu.award[currentLang]}</span>
+                <span data-zh="${gpu.award.zh}" data-en="${gpu.award.en}">${gpu.award[lang]}</span>
             </div>
         </div>
     `).join("");
-}
-
-// ===== 切换语言 =====
-function setLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem("gpu-lang", lang);
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-
-    document.querySelectorAll("[data-zh][data-en]").forEach((el) => {
-        el.textContent = el.getAttribute(`data-${lang}`);
-    });
-
-    const btn = document.getElementById("langToggle");
-    btn.querySelector(".lang-zh").classList.toggle("active", lang === "zh");
-    btn.querySelector(".lang-en").classList.toggle("active", lang === "en");
-
-    renderTimeline();
 }
 
 /* ============================================================
@@ -154,9 +142,6 @@ async function enableGPU3D(gpuName) {
 
 // ===== 初始化 =====
 document.addEventListener("DOMContentLoaded", () => {
-    setLanguage(currentLang);
-
-    document.getElementById("langToggle").addEventListener("click", () => {
-        setLanguage(currentLang === "zh" ? "en" : "zh");
-    });
+    renderTimeline();
+    document.addEventListener("langchange", renderTimeline);
 });
