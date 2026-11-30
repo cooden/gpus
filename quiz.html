@@ -33,6 +33,9 @@
             </div>
         </header>
 
+        <!-- 顶部横幅广告 -->
+        <div id="ad-top"></div>
+
         <main>
             <section class="quiz-knowledge" id="quizKnowledge">
                 <h2 class="knowledge-title" data-zh="基础知识" data-en="Basic Knowledge">Basic Knowledge</h2>
@@ -58,5 +61,11 @@
 
     <script src="lang.js"></script>
     <script src="quiz.js"></script>
+    <script src="ad.js"></script>
+    <script>
+        Ad.init({ currentSite: 'gpus' });
+        var adTop = document.getElementById('ad-top');
+        if (adTop) adTop.appendChild(Ad.slot('leaderboard'));
+    </script>
 </body>
 </html>
