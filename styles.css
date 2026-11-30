@@ -640,3 +640,13 @@ body {
     font-size: 1.7rem;
     background: #eef2ff;
 }
+
+.result-empty {
+    text-align: center;
+    padding: 28px 12px;
+    color: var(--desc-color);
+    font-size: 0.95rem;
+    border: 1px dashed var(--divider);
+    border-radius: 10px;
+    margin-top: 8px;
+}
