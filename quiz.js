@@ -79,6 +79,73 @@ const QUIZ = [
     },
 ];
 
+// ===== 基础知识选择题（无配图，共 62 题）=====
+const BASIC = [
+    { gpu: "基础概念", q: { zh: "GPU 的中文全称是？", en: "What does GPU stand for?" }, options: ["图形处理器", "中央处理器", "内存控制器", "声卡芯片"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "显存的主要作用是？", en: "What is the main role of VRAM?" }, options: ["存储图像与纹理数据", "执行 CPU 计算", "存储操作系统", "连接网络"], answer: 0 },
+    { gpu: "单位换算", q: { zh: "1 GB 等于多少 MB？", en: "1 GB equals how many MB?" }, options: ["1024 MB", "1000 MB", "512 MB", "2048 MB"], answer: 0 },
+    { gpu: "单位换算", q: { zh: "1 MB 等于多少 KB？", en: "1 MB equals how many KB?" }, options: ["1024 KB", "1000 KB", "512 KB", "2048 KB"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "显存不足时，游戏通常会？", en: "When VRAM is insufficient, games usually?" }, options: ["卡顿、掉帧", "自动关机", "无法开机", "网速变慢"], answer: 0 },
+    { gpu: "显存类型", q: { zh: "GDDR 是指什么？", en: "What does GDDR refer to?" }, options: ["显存类型", "CPU 类型", "主板接口", "硬盘接口"], answer: 0 },
+    { gpu: "显存类型", q: { zh: "HBM 显存的主要特点是？", en: "What is the main feature of HBM memory?" }, options: ["带宽更高", "容量一定更大", "功耗更高", "不需要散热"], answer: 0 },
+    { gpu: "显存类型", q: { zh: "下列显存带宽最大的是？", en: "Which has the highest memory bandwidth?" }, options: ["GDDR5", "GDDR5X", "GDDR6", "GDDR6X"], answer: 3 },
+    { gpu: "架构技术", q: { zh: "RTX 系列相比 GTX 系列新增的核心技术是？", en: "What key technology did RTX add over GTX?" }, options: ["光线追踪", "显存", "风扇", "散热"], answer: 0 },
+    { gpu: "架构技术", q: { zh: "DLSS 是一种什么技术？", en: "What kind of technology is DLSS?" }, options: ["AI 超分辨率技术", "显存类型", "接口标准", "功耗单位"], answer: 0 },
+    { gpu: "接口", q: { zh: "显卡通常通过什么接口连接主板？", en: "What interface connects a GPU to the motherboard?" }, options: ["PCIe", "SATA", "USB", "HDMI"], answer: 0 },
+    { gpu: "接口", q: { zh: "PCIe 4.0 x16 的带宽约为？", en: "What is the bandwidth of PCIe 4.0 x16?" }, options: ["约 32 GB/s", "约 16 GB/s", "约 8 GB/s", "约 64 GB/s"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "下列哪项不属于显卡的性能指标？", en: "Which is NOT a GPU performance metric?" }, options: ["核心频率", "显存容量", "显存位宽", "硬盘容量"], answer: 3 },
+    { gpu: "功耗", q: { zh: "TDP 是指？", en: "What does TDP stand for?" }, options: ["热设计功耗", "显存带宽", "核心数量", "接口速度"], answer: 0 },
+    { gpu: "显存参数", q: { zh: "显存位宽的单位是？", en: "What is the unit of memory bus width?" }, options: ["bit", "GB", "MHz", "W"], answer: 0 },
+    { gpu: "显存参数", q: { zh: "显存带宽的计算公式是？", en: "What is the formula for memory bandwidth?" }, options: ["频率 × 位宽 ÷ 8", "频率 + 位宽", "频率 × 位宽 × 8", "容量 × 频率"], answer: 0 },
+    { gpu: "显存参数", q: { zh: "256 bit 位宽、14 Gbps 频率的显存带宽约为？", en: "What is the bandwidth of 256-bit at 14 Gbps?" }, options: ["224 GB/s", "448 GB/s", "896 GB/s", "128 GB/s"], answer: 1 },
+    { gpu: "使用场景", q: { zh: "游戏分辨率越高，对显存的需求通常？", en: "Higher game resolution usually means VRAM demand is?" }, options: ["越大", "越小", "不变", "变为 0"], answer: 0 },
+    { gpu: "使用场景", q: { zh: "4K 分辨率的像素数大约是 1080P 的几倍？", en: "How many times the pixels of 1080p is 4K?" }, options: ["2 倍", "3 倍", "4 倍", "8 倍"], answer: 2 },
+    { gpu: "使用场景", q: { zh: "游戏纹理质量越高，显存占用通常？", en: "Higher texture quality usually means VRAM usage is?" }, options: ["越大", "越小", "不变", "清零"], answer: 0 },
+    { gpu: "架构代", q: { zh: "NVIDIA Ampere 架构的代表系列是？", en: "Which series represents NVIDIA Ampere?" }, options: ["RTX 30 系列", "RTX 40 系列", "RTX 50 系列", "GTX 10 系列"], answer: 0 },
+    { gpu: "架构代", q: { zh: "Ada Lovelace 架构的代表系列是？", en: "Which series represents Ada Lovelace?" }, options: ["RTX 30 系列", "RTX 40 系列", "RTX 50 系列", "RTX 20 系列"], answer: 1 },
+    { gpu: "架构代", q: { zh: "Blackwell 架构的代表系列是？", en: "Which series represents Blackwell?" }, options: ["RTX 30 系列", "RTX 40 系列", "RTX 50 系列", "RTX 20 系列"], answer: 2 },
+    { gpu: "架构代", q: { zh: "Turing 架构的代表系列是？", en: "Which series represents Turing?" }, options: ["GTX 10 系列", "RTX 30 系列", "RTX 40 系列", "RTX 20 系列"], answer: 3 },
+    { gpu: "架构代", q: { zh: "Pascal 架构的代表系列是？", en: "Which series represents Pascal?" }, options: ["GTX 10 系列", "GTX 900 系列", "RTX 20 系列", "RTX 30 系列"], answer: 0 },
+    { gpu: "架构代", q: { zh: "Maxwell 架构的代表系列是？", en: "Which series represents Maxwell?" }, options: ["GTX 700 系列", "GTX 900 系列", "GTX 10 系列", "RTX 20 系列"], answer: 1 },
+    { gpu: "架构代", q: { zh: "Kepler 架构的代表系列是？", en: "Which series represents Kepler?" }, options: ["GTX 600/700 系列", "GTX 900 系列", "RTX 20 系列", "RTX 30 系列"], answer: 0 },
+    { gpu: "架构代", q: { zh: "Fermi 架构的代表系列是？", en: "Which series represents Fermi?" }, options: ["GTX 400/500 系列", "GTX 600 系列", "GTX 900 系列", "RTX 20 系列"], answer: 0 },
+    { gpu: "架构代", q: { zh: "NVIDIA 初代统一渲染架构的代号是？", en: "What is NVIDIA's first unified shader architecture?" }, options: ["Tesla", "Fermi", "Kepler", "Maxwell"], answer: 0 },
+    { gpu: "命名", q: { zh: "RTX 中的 “RT” 代表什么？", en: "What does 'RT' in RTX stand for?" }, options: ["光线追踪", "实时渲染", "快速纹理", "内存技术"], answer: 0 },
+    { gpu: "命名", q: { zh: "GTX 中的 “G” 代表什么？", en: "What does 'G' in GTX stand for?" }, options: ["Graphics", "Gaming", "General", "Giga"], answer: 0 },
+    { gpu: "命名", q: { zh: "显卡型号后缀 “Ti” 通常表示？", en: "The 'Ti' suffix usually means?" }, options: ["加强版", "节能版", "专业卡", "集成显卡"], answer: 0 },
+    { gpu: "命名", q: { zh: "显卡型号后缀 “SUPER” 通常表示？", en: "The 'SUPER' suffix usually means?" }, options: ["升级版", "迷你版", "服务器版", "笔记本版"], answer: 0 },
+    { gpu: "散热", q: { zh: "下列哪项不属于显卡常见散热方式？", en: "Which is NOT a common GPU cooling method?" }, options: ["风冷", "水冷", "被动散热", "靠硬盘散热"], answer: 3 },
+    { gpu: "散热", q: { zh: "显卡上的风扇主要作用是？", en: "What is the main job of GPU fans?" }, options: ["散热", "提升显存", "增加带宽", "降噪"], answer: 0 },
+    { gpu: "硬件结构", q: { zh: "显卡金手指的作用是？", en: "What is the function of a GPU's gold fingers?" }, options: ["与主板插槽连接传输信号与供电", "固定显卡", "散热", "显示画面"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "独立显卡相比核显的主要优势是？", en: "Main advantage of discrete GPU over iGPU?" }, options: ["性能更强且自带独立显存", "更省电", "不需要驱动", "价格更低"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "核显的显存通常来自哪里？", en: "Where does an iGPU's memory usually come from?" }, options: ["共享系统内存", "自带 GDDR6", "不使用内存", "使用硬盘"], answer: 0 },
+    { gpu: "功耗", q: { zh: "显卡需要外接供电通常说明？", en: "A GPU needing external power usually means?" }, options: ["功耗较高", "性能很弱", "没有风扇", "是集成显卡"], answer: 0 },
+    { gpu: "供电", q: { zh: "显卡 8pin 供电接口约能提供多少功率？", en: "How much power does an 8-pin GPU connector provide?" }, options: ["75 W", "150 W", "300 W", "450 W"], answer: 1 },
+    { gpu: "供电", q: { zh: "显卡 6pin 供电接口约能提供多少功率？", en: "How much power does a 6-pin GPU connector provide?" }, options: ["75 W", "150 W", "225 W", "300 W"], answer: 0 },
+    { gpu: "供电", q: { zh: "PCIe 主板插槽自身约能提供多少功率？", en: "How much power does the PCIe slot itself provide?" }, options: ["75 W", "150 W", "50 W", "200 W"], answer: 0 },
+    { gpu: "型号显存", q: { zh: "RTX 3090 的显存容量是？", en: "How much VRAM does the RTX 3090 have?" }, options: ["12 GB", "24 GB", "32 GB", "48 GB"], answer: 1 },
+    { gpu: "型号显存", q: { zh: "RTX 4090 的显存容量是？", en: "How much VRAM does the RTX 4090 have?" }, options: ["16 GB", "24 GB", "32 GB", "20 GB"], answer: 1 },
+    { gpu: "型号显存", q: { zh: "RTX 5090 的显存容量是？", en: "How much VRAM does the RTX 5090 have?" }, options: ["16 GB", "24 GB", "32 GB", "48 GB"], answer: 2 },
+    { gpu: "型号显存", q: { zh: "RTX 2080 Ti 的显存容量是？", en: "How much VRAM does the RTX 2080 Ti have?" }, options: ["11 GB", "8 GB", "12 GB", "6 GB"], answer: 0 },
+    { gpu: "型号显存", q: { zh: "RTX 3080 的显存容量是？", en: "How much VRAM does the RTX 3080 have?" }, options: ["10 GB", "8 GB", "12 GB", "20 GB"], answer: 0 },
+    { gpu: "型号显存", q: { zh: "RTX 3080 Ti 的显存容量是？", en: "How much VRAM does the RTX 3080 Ti have?" }, options: ["8 GB", "10 GB", "12 GB", "16 GB"], answer: 2 },
+    { gpu: "型号显存", q: { zh: "RTX 4080 的显存容量是？", en: "How much VRAM does the RTX 4080 have?" }, options: ["12 GB", "16 GB", "24 GB", "32 GB"], answer: 1 },
+    { gpu: "型号显存", q: { zh: "RTX 4070 的显存容量是？", en: "How much VRAM does the RTX 4070 have?" }, options: ["12 GB", "8 GB", "10 GB", "16 GB"], answer: 0 },
+    { gpu: "型号显存", q: { zh: "RTX 4060 的显存容量是？", en: "How much VRAM does the RTX 4060 have?" }, options: ["8 GB", "12 GB", "16 GB", "4 GB"], answer: 0 },
+    { gpu: "型号显存", q: { zh: "RTX 5080 的显存容量是？", en: "How much VRAM does the RTX 5080 have?" }, options: ["12 GB", "16 GB", "24 GB", "32 GB"], answer: 1 },
+    { gpu: "型号显存", q: { zh: "RTX 5070 的显存容量是？", en: "How much VRAM does the RTX 5070 have?" }, options: ["12 GB", "8 GB", "16 GB", "10 GB"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "“显存越大，显卡性能一定越强” 这句话？", en: "'More VRAM always means a stronger GPU' is?" }, options: ["一定越强", "不一定，还要看核心等", "一定越省电", "一定越便宜"], answer: 1 },
+    { gpu: "显存参数", q: { zh: "显存频率的常用单位是？", en: "A common unit for memory frequency is?" }, options: ["Gbps", "GB", "W", "bit"], answer: 0 },
+    { gpu: "显存类型", q: { zh: "GDDR6X 相比 GDDR6 的主要改进是？", en: "Main improvement of GDDR6X over GDDR6?" }, options: ["频率更高、带宽更大", "容量一定更大", "功耗更低", "是 CPU 缓存"], answer: 0 },
+    { gpu: "基础概念", q: { zh: "帧缓冲（Framebuffer）通常存储在？", en: "Where is the framebuffer usually stored?" }, options: ["显存", "CPU 缓存", "硬盘", "内存"], answer: 0 },
+    { gpu: "多卡", q: { zh: "下列属于 NVIDIA 多卡互联技术的是？", en: "Which is an NVIDIA multi-GPU interconnect?" }, options: ["NVLink / SLI", "CrossFire", "Thunderbolt", "Ethernet"], answer: 0 },
+    { gpu: "硬件结构", q: { zh: "显卡的 BIOS 通常存储在？", en: "Where is the GPU's BIOS usually stored?" }, options: ["硬盘", "内存", "显卡板载 ROM", "CPU"], answer: 2 },
+    { gpu: "使用场景", q: { zh: "关于刷新率与显卡，正确的是？", en: "Which is true about refresh rate and GPU?" }, options: ["显卡输出帧率影响画面流畅度", "显卡决定显示器尺寸", "显卡与刷新率无关", "显卡只影响音量"], answer: 0 },
+    { gpu: "使用场景", q: { zh: "开启垂直同步的主要作用是？", en: "What is the main purpose of VSync?" }, options: ["防止画面撕裂", "提升显存", "降低分辨率", "增加功耗"], answer: 0 },
+    { gpu: "架构技术", q: { zh: "光线追踪主要模拟的是？", en: "Ray tracing mainly simulates?" }, options: ["真实光照与反射", "网络传输", "硬盘读写", "内存分配"], answer: 0 },
+];
+QUIZ.push(...BASIC);
+
 // ===== 写作大题 =====
 const ESSAY = [
     {
@@ -184,7 +251,7 @@ function renderQuiz() {
                 ${QUIZ.map((item, qi) => `
                     <div class="quiz-question" data-qi="${qi}">
                         <div class="q-head">
-                            <img src="${item.img}" alt="${item.gpu}" class="q-img">
+                            ${item.img ? `<img src="${item.img}" alt="${item.gpu}" class="q-img">` : `<div class="q-img q-img-badge">📖</div>`}
                             <div class="q-text">
                                 <div class="q-num">${qi + 1}.</div>
                                 <div class="q-title">${item.q[lang]}</div>
