@@ -79,7 +79,7 @@ const QUIZ = [
     },
 ];
 
-// ===== 基础知识选择题（无配图，共 62 题）=====
+// ===== 基础知识选择题（无配图，共 56 题）=====
 const BASIC = [
     { gpu: "基础概念", q: { zh: "GPU 的中文全称是？", en: "What does GPU stand for?" }, options: ["图形处理器", "中央处理器", "内存控制器", "声卡芯片"], answer: 0 },
     { gpu: "基础概念", q: { zh: "显存的主要作用是？", en: "What is the main role of VRAM?" }, options: ["存储图像与纹理数据", "执行 CPU 计算", "存储操作系统", "连接网络"], answer: 0 },
@@ -104,12 +104,6 @@ const BASIC = [
     { gpu: "架构代", q: { zh: "NVIDIA Ampere 架构的代表系列是？", en: "Which series represents NVIDIA Ampere?" }, options: ["RTX 30 系列", "RTX 40 系列", "RTX 50 系列", "GTX 10 系列"], answer: 0 },
     { gpu: "架构代", q: { zh: "Ada Lovelace 架构的代表系列是？", en: "Which series represents Ada Lovelace?" }, options: ["RTX 30 系列", "RTX 40 系列", "RTX 50 系列", "RTX 20 系列"], answer: 1 },
     { gpu: "架构代", q: { zh: "Blackwell 架构的代表系列是？", en: "Which series represents Blackwell?" }, options: ["RTX 30 系列", "RTX 40 系列", "RTX 50 系列", "RTX 20 系列"], answer: 2 },
-    { gpu: "架构代", q: { zh: "Turing 架构的代表系列是？", en: "Which series represents Turing?" }, options: ["GTX 10 系列", "RTX 30 系列", "RTX 40 系列", "RTX 20 系列"], answer: 3 },
-    { gpu: "架构代", q: { zh: "Pascal 架构的代表系列是？", en: "Which series represents Pascal?" }, options: ["GTX 10 系列", "GTX 900 系列", "RTX 20 系列", "RTX 30 系列"], answer: 0 },
-    { gpu: "架构代", q: { zh: "Maxwell 架构的代表系列是？", en: "Which series represents Maxwell?" }, options: ["GTX 700 系列", "GTX 900 系列", "GTX 10 系列", "RTX 20 系列"], answer: 1 },
-    { gpu: "架构代", q: { zh: "Kepler 架构的代表系列是？", en: "Which series represents Kepler?" }, options: ["GTX 600/700 系列", "GTX 900 系列", "RTX 20 系列", "RTX 30 系列"], answer: 0 },
-    { gpu: "架构代", q: { zh: "Fermi 架构的代表系列是？", en: "Which series represents Fermi?" }, options: ["GTX 400/500 系列", "GTX 600 系列", "GTX 900 系列", "RTX 20 系列"], answer: 0 },
-    { gpu: "架构代", q: { zh: "NVIDIA 初代统一渲染架构的代号是？", en: "What is NVIDIA's first unified shader architecture?" }, options: ["Tesla", "Fermi", "Kepler", "Maxwell"], answer: 0 },
     { gpu: "命名", q: { zh: "RTX 中的 “RT” 代表什么？", en: "What does 'RT' in RTX stand for?" }, options: ["光线追踪", "实时渲染", "快速纹理", "内存技术"], answer: 0 },
     { gpu: "命名", q: { zh: "GTX 中的 “G” 代表什么？", en: "What does 'G' in GTX stand for?" }, options: ["Graphics", "Gaming", "General", "Giga"], answer: 0 },
     { gpu: "命名", q: { zh: "显卡型号后缀 “Ti” 通常表示？", en: "The 'Ti' suffix usually means?" }, options: ["加强版", "节能版", "专业卡", "集成显卡"], answer: 0 },
