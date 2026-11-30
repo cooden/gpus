@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-zh="历代最佳显卡" data-en="Best Graphics Cards in History">历代最佳显卡</title>
+    <title data-zh="历代最佳显卡" data-en="Best Graphics Cards in History">Best Graphics Cards in History</title>
     <link rel="stylesheet" href="styles.css">
     <!-- 百度流量监测 -->
     <script>
@@ -20,12 +20,18 @@
     <div class="page">
         <!-- 标题 -->
         <header class="header">
-            <h1 class="main-title" data-zh="历代最佳显卡" data-en="Best Graphics Cards in History">历代最佳显卡</h1>
-            <button id="langToggle" class="lang-toggle" aria-label="Switch language">
-                <span class="lang-zh active">中</span>
-                <span class="lang-divider">/</span>
-                <span class="lang-en">EN</span>
-            </button>
+            <h1 class="main-title" data-zh="历代最佳显卡" data-en="Best Graphics Cards in History">Best Graphics Cards in History</h1>
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="index.html" class="active" data-zh="首页" data-en="Home">Home</a>
+                    <a href="quiz.html" data-zh="显存答题" data-en="VRAM Quiz">VRAM Quiz</a>
+                </nav>
+                <button id="langToggle" class="lang-toggle" aria-label="Switch language">
+                    <span class="lang-zh">中</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-en active">EN</span>
+                </button>
+            </div>
         </header>
 
         <!-- 时间线 -->
@@ -34,6 +40,7 @@
         </main>
     </div>
 
+    <script src="lang.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
