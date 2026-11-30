@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-zh="显存答题" data-en="GPU VRAM Quiz">GPU VRAM Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- 百度流量监测 -->
+    <script>
+        var _hmt = _hmt || [];
+        (function() {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?78a1b20e8469a95c435d81b8d0797706";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <h1 class="main-title" data-zh="显存答题挑战" data-en="GPU VRAM Quiz">GPU VRAM Quiz</h1>
+            <div class="header-right">
+                <nav class="nav-links">
+                    <a href="index.html" data-zh="首页" data-en="Home">Home</a>
+                    <a href="quiz.html" class="active" data-zh="显存答题" data-en="VRAM Quiz">VRAM Quiz</a>
+                </nav>
+                <button id="langToggle" class="lang-toggle" aria-label="Switch language">
+                    <span class="lang-zh">中</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-en active">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="quiz-wrap" id="quizWrap">
+            <!-- 由 quiz.js 渲染 -->
+        </main>
+    </div>
+
+    <script src="lang.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
