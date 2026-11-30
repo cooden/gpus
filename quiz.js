@@ -78,9 +78,34 @@ const QUIZ = [
 ];
 
 // ===== 状态 =====
-let stage = "name"; // name | quiz | result
-let playerName = "";
+// 默认直接出成绩；上次答题记录从 localStorage 恢复
+const STORAGE_KEY = "gpu-quiz-last";
+let stage = "result"; // name | quiz | result
+let playerName = "Player";
 let answers = new Array(QUIZ.length).fill(null);
+let hasPlayed = false;
+
+function saveResult() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({ name: playerName, answers: answers, hasPlayed: true })
+        );
+    } catch (e) {}
+}
+
+function loadResult() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.name) playerName = data.name;
+        if (Array.isArray(data.answers) && data.answers.length === QUIZ.length) {
+            answers = data.answers;
+        }
+        if (data.hasPlayed) hasPlayed = true;
+    } catch (e) {}
+}
 
 // ===== 工具 =====
 const L = () => window.currentLang || "en";
@@ -164,6 +189,8 @@ function renderQuiz() {
 }
 
 function submitQuiz() {
+    hasPlayed = true;
+    saveResult();
     stage = "result";
     render();
 }
@@ -208,7 +235,7 @@ function renderResult() {
                 }).join("")}
             </div>
             <div class="quiz-actions">
-                <button class="quiz-btn primary" id="restartBtn">${t("restart")}</button>
+                <button class="quiz-btn primary" id="restartBtn">${hasPlayed ? t("restart") : t("start")}</button>
                 <button class="quiz-btn ghost" id="changeNameBtn">${t("changeName")}</button>
             </div>
         </div>
@@ -239,6 +266,7 @@ function render() {
 
 // ===== 初始化 =====
 document.addEventListener("DOMContentLoaded", () => {
+    loadResult(); // 恢复上次成绩，默认直接出成绩
     render();
     // 切换语言时重渲染（保持当前 stage / 名字 / 已选答案）
     document.addEventListener("langchange", render);
