@@ -532,3 +532,103 @@ body {
     .quiz-card { padding: 20px 16px; }
     .q-img { width: 70px; height: 42px; }
 }
+
+/* ===== 基础知识区 ===== */
+.quiz-knowledge {
+    max-width: 720px;
+    margin: 0 auto 24px;
+    background: #fff;
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 4px 24px rgba(32, 64, 128, 0.06);
+}
+
+.knowledge-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--title-color);
+    margin-bottom: 14px;
+}
+
+.knowledge-block { margin-bottom: 14px; }
+.knowledge-block:last-child { margin-bottom: 0; }
+
+.knowledge-h {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--name-color);
+    margin-bottom: 6px;
+}
+
+.knowledge-block p {
+    font-size: 0.9rem;
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 4px;
+}
+
+/* ===== 写作大题 ===== */
+.essay-section {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--divider);
+}
+
+.essay-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--title-color);
+    margin-bottom: 12px;
+}
+
+.essay-q { margin-bottom: 16px; }
+.essay-q:last-child { margin-bottom: 0; }
+
+.essay-q-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--name-color);
+    margin-bottom: 6px;
+}
+
+.essay-q textarea {
+    width: 100%;
+    min-height: 84px;
+    padding: 10px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.essay-q textarea:focus { border-color: var(--title-color); }
+
+.result-essay {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--divider);
+    text-align: left;
+}
+
+.result-essay .essay-q-title { margin-bottom: 4px; }
+
+.result-essay-text {
+    background: #f8fafc;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    color: var(--name-color);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    min-height: 40px;
+}
+
+.result-essay-text:empty::before {
+    content: attr(data-empty);
+    color: var(--desc-color);
+}
