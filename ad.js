@@ -19,7 +19,7 @@
     { id: 'resources', icon: '📚', title: '资源导航',   desc: '设计、开发、学习、效率精选资源',         href: 'https://cooden.github.io/admin/resources/index.html' },
     { id: 'reviews',   icon: '⭐', title: '产品测评',   desc: '主流工具深度对比测评，帮你选对',         href: 'https://cooden.github.io/admin/reviews/index.html' },
     { id: 'games',     icon: '🎮', title: '小游戏站',   desc: '刀光剑影躲避飞刀，扁平3D质感休闲游戏',   href: 'https://cooden.github.io/admin/games/index.html' },
-    { id: 'school',    icon: '🎓', title: '技校分布',   desc: '全国技校分布查询，学校信息、专业设置、招生详情', href: 'https://cooden.github.io/school' },
+    { id: 'school',    icon: '🎓', title: '广东技校分布', desc: '广东技校分布查询，学校信息、专业设置、招生详情', href: 'https://cooden.github.io/school' },
     { id: 'flower',    icon: '💐', title: '贺卡工坊',   desc: '定制电子贺卡，节日花束、祝福语，为她定制心意', href: 'https://cooden.github.io/flower' },
     { id: 'usa',       icon: '🗺️', title: '美国文化地图', desc: '50个州文化名片：音乐、美食、地标、人物，可交互地图探索', href: 'https://cooden.github.io/usa' }
   ];
@@ -59,7 +59,15 @@
       '.sibling-arrow { color: #a5b4fc; font-weight: bold; flex-shrink: 0; }',
       '.ad-rectangle .sibling-card { flex-direction: column; text-align: center; }',
       '.ad-rectangle .sibling-arrow { margin-top: 6px; }',
-      '@media (max-width: 600px) { .ad-leaderboard .sibling-slot { flex-direction: column; align-items: stretch; } }'
+      '@media (max-width: 600px) {',
+      '  .ad-slot { padding: 12px; }',
+      '  .ad-leaderboard .sibling-slot {',
+      '    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory;',
+      '    -webkit-overflow-scrolling: touch; scrollbar-width: none;',
+      '  }',
+      '  .ad-leaderboard .sibling-slot::-webkit-scrollbar { display: none; }',
+      '  .ad-leaderboard .sibling-card { flex: 0 0 85%; scroll-snap-align: start; }',
+      '}'
     ].join('\n');
     var style = document.createElement('style');
     style.id = 'ad-module-css';
