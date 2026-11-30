@@ -23,6 +23,8 @@ const UI = {
     good: { zh: "不错，继续加油！", en: "Good job, keep it up!" },
     ok: { zh: "还需多多了解显卡哦", en: "Time to learn more about GPUs" },
     questionOf: { zh: "题", en: "" },
+    essayTitle: { zh: "写作大题", en: "Essay Questions" },
+    essayPh: { zh: "请在此作答…", en: "Write your answer here…" },
 };
 
 // ===== 题库（均带配图） =====
@@ -77,19 +79,36 @@ const QUIZ = [
     },
 ];
 
+// ===== 写作大题 =====
+const ESSAY = [
+    {
+        q: {
+            zh: "请简述显存容量的大小会如何影响显卡的游戏表现。",
+            en: "Briefly explain how VRAM size affects a graphics card's gaming performance.",
+        },
+    },
+    {
+        q: {
+            zh: "请说明显卡（GPU）在一台电脑中主要承担哪些工作。",
+            en: "Describe the main tasks a GPU performs in a computer.",
+        },
+    },
+];
+
 // ===== 状态 =====
 // 默认直接出成绩；上次答题记录从 localStorage 恢复
 const STORAGE_KEY = "gpu-quiz-last";
 let stage = "result"; // name | quiz | result
 let playerName = "Player";
 let answers = new Array(QUIZ.length).fill(null);
+let essayAnswers = new Array(ESSAY.length).fill("");
 let hasPlayed = false;
 
 function saveResult() {
     try {
         localStorage.setItem(
             STORAGE_KEY,
-            JSON.stringify({ name: playerName, answers: answers, hasPlayed: true })
+            JSON.stringify({ name: playerName, answers: answers, essayAnswers: essayAnswers, hasPlayed: true })
         );
     } catch (e) {}
 }
@@ -102,6 +121,9 @@ function loadResult() {
         if (data.name) playerName = data.name;
         if (Array.isArray(data.answers) && data.answers.length === QUIZ.length) {
             answers = data.answers;
+        }
+        if (Array.isArray(data.essayAnswers) && data.essayAnswers.length === ESSAY.length) {
+            essayAnswers = data.essayAnswers;
         }
         if (data.hasPlayed) hasPlayed = true;
     } catch (e) {}
@@ -180,6 +202,15 @@ function renderQuiz() {
                     </div>
                 `).join("")}
             </div>
+            <div class="essay-section">
+                <div class="essay-title">${t("essayTitle")}</div>
+                ${ESSAY.map((e, i) => `
+                    <div class="essay-q">
+                        <div class="essay-q-title">${i + 1}. ${e.q[lang]}</div>
+                        <textarea data-ei="${i}" placeholder="${t("essayPh")}">${escapeHtml(essayAnswers[i] || "")}</textarea>
+                    </div>
+                `).join("")}
+            </div>
             <div class="quiz-actions">
                 <button class="quiz-btn primary" id="submitBtn">${t("submit")}</button>
             </div>
@@ -234,19 +265,24 @@ function renderResult() {
                     `;
                 }).join("")}
             </div>
+            <div class="result-essay">
+                <div class="essay-title">${t("essayTitle")}</div>
+                ${ESSAY.map((e, i) => `
+                    <div class="essay-q">
+                        <div class="essay-q-title">${i + 1}. ${e.q[lang]}</div>
+                        <div class="result-essay-text" data-empty="${t("unanswered")}">${escapeHtml(essayAnswers[i] || "")}</div>
+                    </div>
+                `).join("")}
+            </div>
             <div class="quiz-actions">
                 <button class="quiz-btn primary" id="restartBtn">${hasPlayed ? t("restart") : t("start")}</button>
-                <button class="quiz-btn ghost" id="changeNameBtn">${t("changeName")}</button>
             </div>
         </div>
     `;
     document.getElementById("restartBtn").addEventListener("click", () => {
         answers = new Array(QUIZ.length).fill(null);
+        essayAnswers = new Array(ESSAY.length).fill("");
         stage = "quiz";
-        render();
-    });
-    document.getElementById("changeNameBtn").addEventListener("click", () => {
-        stage = "name";
         render();
     });
 }
@@ -281,6 +317,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const qEl = input.closest(".quiz-question");
             qEl.querySelectorAll(".q-option").forEach((el) => el.classList.remove("selected"));
             input.closest(".q-option").classList.add("selected");
+        }
+    });
+
+    // 事件委托：写作题输入
+    wrap().addEventListener("input", (e) => {
+        const ta = e.target;
+        if (ta.tagName === "TEXTAREA" && ta.dataset.ei !== undefined) {
+            essayAnswers[parseInt(ta.dataset.ei, 10)] = ta.value;
         }
     });
 });
