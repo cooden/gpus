@@ -34,6 +34,9 @@
             </div>
         </header>
 
+        <!-- 顶部横幅广告 -->
+        <div id="ad-top"></div>
+
         <!-- 时间线 -->
         <main class="timeline" id="timeline">
             <!-- 由 JS 渲染 -->
@@ -42,5 +45,11 @@
 
     <script src="lang.js"></script>
     <script src="script.js"></script>
+    <script src="ad.js"></script>
+    <script>
+        Ad.init({ currentSite: 'gpus' });
+        var adTop = document.getElementById('ad-top');
+        if (adTop) adTop.appendChild(Ad.slot('leaderboard'));
+    </script>
 </body>
 </html>
