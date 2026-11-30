@@ -25,6 +25,7 @@ const UI = {
     questionOf: { zh: "题", en: "" },
     essayTitle: { zh: "写作大题", en: "Essay Questions" },
     essayPh: { zh: "请在此作答…", en: "Write your answer here…" },
+    notPlayed: { zh: "还没答题，点击下方开始吧", en: "You haven't taken the quiz yet — press Start below" },
 };
 
 // ===== 题库（均带配图） =====
@@ -295,7 +296,7 @@ function renderResult() {
         if (answers[qi] === item.answer) score++;
     });
     const pct = Math.round((score / QUIZ.length) * 100);
-    const msg = pct >= 80 ? t("congrats") : pct >= 50 ? t("good") : t("ok");
+    const msg = !hasPlayed ? t("notPlayed") : pct >= 80 ? t("congrats") : pct >= 50 ? t("good") : t("ok");
 
     wrap().innerHTML = `
         <div class="quiz-card result-card">
@@ -309,6 +310,7 @@ function renderResult() {
                 <div class="result-pct">${pct}%</div>
                 <div class="result-msg">${msg}</div>
             </div>
+            ${hasPlayed ? `
             <div class="result-detail">
                 ${QUIZ.map((item, qi) => {
                     const user = answers[qi];
@@ -335,6 +337,7 @@ function renderResult() {
                     </div>
                 `).join("")}
             </div>
+            ` : `<div class="result-empty">${t("notPlayed")}</div>`}
             <div class="quiz-actions">
                 <button class="quiz-btn primary" id="restartBtn">${hasPlayed ? t("restart") : t("start")}</button>
             </div>
