@@ -26,6 +26,12 @@ const UI = {
     essayTitle: { zh: "写作大题", en: "Essay Questions" },
     essayPh: { zh: "请在此作答…", en: "Write your answer here…" },
     notPlayed: { zh: "还没答题，点击下方开始吧", en: "You haven't taken the quiz yet — press Start below" },
+    saving: { zh: "成绩保存中…", en: "Saving score…" },
+    savedRank: { zh: "成绩已保存！当前排名第 {n}", en: "Score saved! Your rank: #{n}" },
+    saveFailed: { zh: "成绩保存失败", en: "Failed to save score" },
+    leaderboard: { zh: "排行榜", en: "Leaderboard" },
+    loadingBoard: { zh: "加载中…", en: "Loading…" },
+    boardEmpty: { zh: "还没有成绩，快来抢榜首！", en: "No scores yet — be the first!" },
 };
 
 // ===== 题库（均带配图） =====
@@ -158,13 +164,18 @@ const ESSAY = [
 ];
 
 // ===== 状态 =====
-// 默认直接出成绩；上次答题记录从 localStorage 恢复
+// 默认先写名字再答题；上次的名字从 localStorage 恢复用于预填
 const STORAGE_KEY = "gpu-quiz-last";
-let stage = "result"; // name | quiz | result
+let stage = "name"; // name | quiz | result
 let playerName = "Player";
 let answers = new Array(QUIZ.length).fill(null);
 let essayAnswers = new Array(ESSAY.length).fill("");
 let hasPlayed = false;
+
+// ===== 后端配置（前后端分离：前端 GitHub Pages，后端 traesite）=====
+const API_BASE = "https://37n0wk20kc9tapwwfgg.traesite.cn";
+let saveState = { status: "idle", rank: null, error: null }; // idle | saving | saved | failed
+let board = { loading: true, list: [], error: null };
 
 function saveResult() {
     try {
@@ -195,6 +206,81 @@ function loadResult() {
 const L = () => window.currentLang || "en";
 const t = (key) => UI[key][L()] || UI[key].en;
 const wrap = () => document.getElementById("quizWrap");
+
+// ===== 后端交互 =====
+function computeScore() {
+    let s = 0;
+    QUIZ.forEach((it, qi) => { if (answers[qi] === it.answer) s++; });
+    return s;
+}
+
+function saveStatusText() {
+    const lang = L();
+    if (saveState.status === "saving") return `<span class="save-status saving">${t("saving")}</span>`;
+    if (saveState.status === "saved") {
+        const txt = (UI.savedRank[lang] || UI.savedRank.en).replace("{n}", saveState.rank);
+        return `<span class="save-status saved">${txt}</span>`;
+    }
+    if (saveState.status === "failed") return `<span class="save-status failed">${t("saveFailed")}</span>`;
+    return "";
+}
+
+function updateSaveStatusDOM() {
+    const el = document.getElementById("saveStatus");
+    if (el) el.innerHTML = saveStatusText();
+}
+
+async function postScore(name, score, total) {
+    try {
+        const res = await fetch(API_BASE + "/api/score", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, score, total })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+            saveState = { status: "saved", rank: data.rank, error: null };
+        } else {
+            saveState = { status: "failed", rank: null, error: (data && data.error) || ("HTTP " + res.status) };
+        }
+    } catch (e) {
+        saveState = { status: "failed", rank: null, error: e.message };
+    }
+    updateSaveStatusDOM();
+}
+
+function boardHtml() {
+    if (board.loading) return `<div class="board-empty">${t("loadingBoard")}</div>`;
+    if (board.error) return `<div class="board-empty">${t("boardEmpty")}</div>`;
+    if (!board.list.length) return `<div class="board-empty">${t("boardEmpty")}</div>`;
+    const rows = board.list.slice(0, 10).map((s, i) => `
+        <div class="board-row ${i < 3 ? "top" + (i + 1) : ""}">
+            <span class="board-rank">${i + 1}</span>
+            <span class="board-name">${escapeHtml(s.name)}</span>
+            <span class="board-score">${s.score}<small>/${s.total}</small></span>
+        </div>
+    `).join("");
+    return `<div class="board-list">${rows}</div>`;
+}
+
+function renderBoardBody() {
+    const el = document.getElementById("boardBody");
+    if (el) el.innerHTML = boardHtml();
+}
+
+async function refreshBoard() {
+    board = { loading: true, list: [], error: null };
+    renderBoardBody();
+    try {
+        const res = await fetch(API_BASE + "/api/scores");
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) board = { loading: false, list: data.scores || [], error: null };
+        else board = { loading: false, list: [], error: "bad" };
+    } catch (e) {
+        board = { loading: false, list: [], error: e.message };
+    }
+    renderBoardBody();
+}
 
 // ===== 渲染：名字输入 =====
 function renderName() {
@@ -284,8 +370,12 @@ function renderQuiz() {
 function submitQuiz() {
     hasPlayed = true;
     saveResult();
+    const score = computeScore();
+    saveState = { status: "saving", rank: null, error: null };
     stage = "result";
     render();
+    postScore(playerName, score, QUIZ.length);
+    refreshBoard();
 }
 
 // ===== 渲染：结果 =====
@@ -310,6 +400,7 @@ function renderResult() {
                 <div class="result-pct">${pct}%</div>
                 <div class="result-msg">${msg}</div>
             </div>
+            <div id="saveStatus">${saveStatusText()}</div>
             ${hasPlayed ? `
             <div class="result-detail">
                 ${QUIZ.map((item, qi) => {
@@ -338,6 +429,10 @@ function renderResult() {
                 `).join("")}
             </div>
             ` : `<div class="result-empty">${t("notPlayed")}</div>`}
+            <div class="result-board">
+                <div class="board-title">${t("leaderboard")}</div>
+                <div id="boardBody">${boardHtml()}</div>
+            </div>
             <div class="quiz-actions">
                 <button class="quiz-btn primary" id="restartBtn">${hasPlayed ? t("restart") : t("start")}</button>
             </div>
@@ -366,8 +461,9 @@ function render() {
 
 // ===== 初始化 =====
 document.addEventListener("DOMContentLoaded", () => {
-    loadResult(); // 恢复上次成绩，默认直接出成绩
+    loadResult(); // 恢复上次的名字（预填到输入框）
     render();
+    refreshBoard(); // 加载排行榜
     // 切换语言时重渲染（保持当前 stage / 名字 / 已选答案）
     document.addEventListener("langchange", render);
 
