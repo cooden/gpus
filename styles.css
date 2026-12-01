@@ -650,3 +650,24 @@ body {
     border-radius: 10px;
     margin-top: 8px;
 }
+
+/* 成绩保存状态 */
+#saveStatus { min-height: 22px; margin: 4px 0 16px; font-size: 0.9rem; text-align: center; }
+.save-status { display: inline-block; padding: 4px 12px; border-radius: 999px; }
+.save-status.saving { color: #64748b; background: #f1f5f9; }
+.save-status.saved { color: #15803d; background: #dcfce7; }
+.save-status.failed { color: #b91c1c; background: #fee2e2; }
+
+/* 排行榜 */
+.result-board { margin-top: 24px; text-align: left; }
+.board-title { font-size: 1.05rem; font-weight: 800; color: var(--title-color); margin-bottom: 10px; text-align: center; }
+.board-list { display: flex; flex-direction: column; gap: 6px; }
+.board-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; background: #f8fafc; border-radius: 8px; }
+.board-row.top1 { background: linear-gradient(90deg, #fff7ed, #fde68a); }
+.board-row.top2 { background: linear-gradient(90deg, #f1f5f9, #e2e8f0); }
+.board-row.top3 { background: linear-gradient(90deg, #fef2f2, #fed7aa); }
+.board-rank { font-weight: 800; color: var(--arch-color); text-align: center; }
+.board-name { font-weight: 600; color: #1f2937; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-score { font-weight: 800; color: var(--title-color); }
+.board-score small { font-weight: 600; color: var(--desc-color); font-size: 0.75rem; }
+.board-empty { text-align: center; padding: 20px; color: var(--desc-color); font-size: 0.9rem; border: 1px dashed var(--divider); border-radius: 10px; }
